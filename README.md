@@ -300,3 +300,20 @@ For more information, visit: [https://docs.sendflare.com](https://docs.sendflare
 ## LICENSE
 
 [MIT](./LICENSE)
+
+## Attachments
+
+Single and batch email requests support an optional `attachments` list. Each attachment has `filename` and `content`, plus optional `contentType`, `contentId`, and `disposition`. Omit `disposition` for a normal attachment, or use `inline` and reference `contentId` from the HTML body (for example, `<img src="cid:logo">`).
+
+```go
+req := SendEmailReq{
+    From: "sender@example.com", To: "recipient@example.com",
+    Subject: "Report", Body: `<img src="cid:logo">`,
+    Attachments: []SendAttachment{
+        {Filename: "report.txt", Content: []byte("hello")},
+        {Filename: "logo.png", Content: imageBytes, ContentType: "image/png", ContentID: "logo", Disposition: "inline"},
+    },
+}
+```
+
+`Content` accepts raw bytes; JSON encoding converts them to Base64 automatically.

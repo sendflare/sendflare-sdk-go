@@ -23,15 +23,25 @@ type CommonResponse struct {
 	Data      interface{} `json:"data"`
 }
 
+// SendAttachment "SendAttachment" is the attachment payload for the public API; the "Content" field is represented as a Base64-encoded string within the JSON request body.
+type SendAttachment struct {
+	Filename    string `json:"filename"`
+	Content     []byte `json:"content" swaggertype:"string" format:"byte"`
+	ContentType string `json:"contentType,omitempty"`
+	ContentID   string `json:"contentId,omitempty"`
+	Disposition string `json:"disposition,omitempty"` // "attachment" denotes a standard attachment (the default), while "inline" denotes embedded content.
+}
+
 // SendEmailReq Send Email request entity
 type SendEmailReq struct {
-	From    string `json:"from"`
-	To      string `json:"to"`
-	Subject string `json:"subject"`
-	Body    string `json:"body"`
-	CC 		[]string `json:"cc"`
-	BCC 	[]string `json:"bcc"`
-	ReplyTo []string `json:"replyTo"`
+	From        string           `json:"from"`
+	To          string           `json:"to"`
+	Subject     string           `json:"subject"`
+	Body        string           `json:"body"`
+	CC          []string         `json:"cc"`
+	BCC         []string         `json:"bcc"`
+	ReplyTo     []string         `json:"replyTo"`
+	Attachments []SendAttachment `json:"attachments,omitempty"`
 }
 
 // SendEmailResp Send Email response entity
@@ -39,13 +49,14 @@ type SendEmailResp CommonResponse
 
 // BatchSendEmailReq Send Email request entity
 type BatchSendEmailReq struct {
-	From    string `json:"from"`
-	To      []string `json:"to"`
-	Subject string `json:"subject"`
-	Body    string `json:"body"`
-	CC 		[]string `json:"cc"`
-	BCC 	[]string `json:"bcc"`
-	ReplyTo []string `json:"replyTo"`
+	From        string           `json:"from"`
+	To          []string         `json:"to"`
+	Subject     string           `json:"subject"`
+	Body        string           `json:"body"`
+	CC          []string         `json:"cc"`
+	BCC         []string         `json:"bcc"`
+	ReplyTo     []string         `json:"replyTo"`
+	Attachments []SendAttachment `json:"attachments,omitempty"`
 }
 
 // BatchSendEmailResp Send Email response entity
