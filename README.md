@@ -182,6 +182,7 @@ Send an email.
 - `req.To` - Recipient email address
 - `req.Subject` - Email subject
 - `req.Body` - Email body content
+- `req.Text` - The plain text version of the message (optional)
 
 **Returns:** 
 - `SendEmailResp` - Response containing success status and message

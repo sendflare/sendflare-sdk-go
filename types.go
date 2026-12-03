@@ -38,6 +38,7 @@ type SendEmailReq struct {
 	To          string           `json:"to"`
 	Subject     string           `json:"subject"`
 	Body        string           `json:"body"`
+	Text        string           `json:"text,omitempty"` // The plain text version of the message.
 	CC          []string         `json:"cc"`
 	BCC         []string         `json:"bcc"`
 	ReplyTo     []string         `json:"replyTo"`
@@ -53,6 +54,7 @@ type BatchSendEmailReq struct {
 	To          []string         `json:"to"`
 	Subject     string           `json:"subject"`
 	Body        string           `json:"body"`
+	Text        string           `json:"text,omitempty"` // The plain text version of the message.
 	CC          []string         `json:"cc"`
 	BCC         []string         `json:"bcc"`
 	ReplyTo     []string         `json:"replyTo"`
